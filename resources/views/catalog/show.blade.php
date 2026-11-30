@@ -14,7 +14,7 @@
             <div class="grid sm:grid-cols-3 gap-5 mt-8 text-xs">
                 <div><div class="eyebrow">Ketersediaan fisik</div><strong class="block mt-2 text-base">{{ $book->available_count }} eksemplar</strong></div>
                 <div><div class="eyebrow">Penerbit</div><strong class="block mt-2 text-base">{{ $book->publisher_name ?: ($book->publisher?->name ?? '—') }}</strong></div>
-                <div><div class="eyebrow">Lokasi rak</div><strong class="block mt-2 text-base">{{ $book->shelf?->name ?? '—' }}</strong></div>
+                <div><div class="eyebrow">Lokasi rak</div><strong class="block mt-2 text-base">{{ $book->shelf_label ?: ($book->shelf?->name ?? '—') }}</strong></div>
             </div>
             <div class="flex flex-wrap gap-3 mt-9">
                 @if($book->ebook_path)

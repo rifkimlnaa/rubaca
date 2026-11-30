@@ -5,7 +5,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 class Book extends Model {
- protected $fillable=['book_code','category_id','author_id','publisher_id','author_name','publisher_name','shelf_id','title','slug','isbn','description','published_year','cover_path','ebook_path','ebook_mime','is_featured'];
+ protected $fillable=['book_code','category_id','author_id','publisher_id','author_name','publisher_name','shelf_id','shelf_label','title','slug','isbn','description','published_year','cover_path','ebook_path','ebook_mime','is_featured'];
  protected $casts=['is_featured'=>'boolean','published_year'=>'integer'];
  protected static function booted(): void { static::creating(function($book){ if(empty($book->book_code)) $book->book_code='RB-'.strtoupper(Str::random(8)); }); }
  public function category(): BelongsTo { return $this->belongsTo(Category::class); }
