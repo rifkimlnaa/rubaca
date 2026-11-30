@@ -150,13 +150,20 @@ document.addEventListener('click', (event) => {
     const link = target?.closest('a[href]');
     if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     if (link.target && link.target !== '_self' || link.hasAttribute('download')) return;
+
     const url = new URL(link.href, window.location.href);
     if (url.origin !== window.location.origin || !isPublicPath(url.pathname)) return;
+
     const current = new URL(window.location.href);
-    if (url.pathname === current.pathname && url.search === current.search) return; // hash-only anchors scroll natively
+
+    // Gunakan navigasi normal jika berasal dari Dashboard Admin.
+    if (!isPublicPath(current.pathname)) return;
+
+    if (url.pathname === current.pathname && url.search === current.search) return;
     event.preventDefault();
     mountPublicPage(url);
 });
+
 window.addEventListener('popstate', () => {
     const url = new URL(window.location.href);
     if (isPublicPath(url.pathname)) mountPublicPage(url, { push: false, scroll: true });
